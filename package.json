@@ -1,0 +1,11 @@
+{
+  "name": "acto",
+  "version": "0.1.0",
+  "description": "Website accessibility check tool inspired by WAVE (web app + CLI)",
+  "author": "Daniel Sánchez",
+  "bin": { "acto": "bin/acto.js" },
+  "scripts": { "start": "node src/server.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "dependencies": { "jsdom": "^24.1.0" }
+}

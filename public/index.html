@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acto: website accessibility check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="home">
+    <h1>Acto</h1>
+    <p class="lead">Find accessibility problems on any web page and see exactly where they are.</p>
+    <form id="form">
+      <label for="url">Website URL</label>
+      <div class="row">
+        <input id="url" type="text" inputmode="url" placeholder="https://example.com" required autofocus>
+        <button type="submit">Check page</button>
+      </div>
+    </form>
+    <p id="error" role="alert"></p>
+    <h2>How it works</h2>
+    <ol class="how">
+      <li>Enter the address of a public web page and select Check page.</li>
+      <li>Acto shows the page with markers placed on every error, warning, feature and structural element.</li>
+      <li>Use the side panel to switch between Overview, Contrast, Structure and Navigation views. Select any item to jump to it.</li>
+    </ol>
+  </main>
+
+  <div id="results" hidden>
+    <div id="stage"><div id="wrap"><iframe id="frame" title="Page being checked" sandbox="allow-same-origin"></iframe><div id="overlay"></div></div></div>
+    <aside id="panel" aria-label="Accessibility results">
+      <header>
+        <a href="#" class="back" title="Check another page">Acto</a>
+        <span id="pageurl"></span>
+        <button id="collapse" aria-expanded="true" aria-controls="panelbody" title="Collapse panel">&minus;</button>
+      </header>
+      <div id="panelbody">
+        <div role="tablist" id="tabs">
+          <button role="tab" data-mode="overview" aria-selected="true">Overview</button>
+          <button role="tab" data-mode="contrast" aria-selected="false">Contrast</button>
+          <button role="tab" data-mode="structure" aria-selected="false">Structure</button>
+          <button role="tab" data-mode="navigation" aria-selected="false">Navigation</button>
+        </div>
+        <div id="body" role="tabpanel"></div>
+      </div>
+    </aside>
+  </div>
+  <script src="/analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
